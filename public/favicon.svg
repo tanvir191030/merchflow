@@ -1,0 +1,36 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121735" />
+      <stop offset="52%" stop-color="#272470" />
+      <stop offset="100%" stop-color="#4338CA" />
+    </linearGradient>
+    <linearGradient id="rim" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="left" x1="9" y1="11" x2="23" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#E0E7FF" />
+      <stop offset="100%" stop-color="#A5B4FC" />
+    </linearGradient>
+    <linearGradient id="right" x1="18" y1="28" x2="31" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="48%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="spark" x1="28" y1="6" x2="34" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="38" height="38" rx="10.5" fill="url(#bg)" />
+  <path d="M11 6V34M20 6V34M29 6V34M6 13H34M6 27H34" stroke="#A5B4FC" stroke-opacity="0.09" stroke-width="0.75" />
+  <rect x="1.5" y="1.5" width="37" height="37" rx="10" stroke="url(#rim)" stroke-width="1" />
+  <path d="M9.5 28.5V14.2C9.5 11.7 12.5 10.6 14.2 12.5L20 19.2L25.4 13" stroke="url(#left)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M18.2 21.8L25.6 13.3C27.3 11.4 30.5 12.6 30.5 15.1V28.5" stroke="#1B1C4B" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M16.4 23.6L25.6 13.3C27.3 11.4 30.5 12.6 30.5 15.1V28.5" stroke="url(#right)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M14.5 28.5H17.2M20 28.5H22.7M25.3 28.5H26.4" stroke="#94A3B8" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" />
+  <path d="M31.2 6.8L32 8.8L34 9.6L32 10.4L31.2 12.4L30.4 10.4L28.4 9.6L30.4 8.8L31.2 6.8Z" fill="url(#spark)" />
+</svg>
