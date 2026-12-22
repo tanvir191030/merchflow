@@ -55,7 +55,7 @@ export function InsightsShowcase() {
   return (
     <>
       {/* SECTION 4: Real-Time FOB Costing & Style Matrix */}
-      <section id="costing" className="mx-auto max-w-[1280px] border-x border-border">
+      <section id="costing" className="mf-cv-auto mx-auto max-w-[1280px] border-x border-border">
         <div className="px-4 pt-16 pb-10 sm:px-8 lg:px-12 lg:pt-20">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#818CF8]">
             03 · Real-Time Costing Telemetry

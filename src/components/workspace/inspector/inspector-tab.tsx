@@ -51,9 +51,9 @@ export function InspectorTab({
 
   return (
     <div className="w-full px-4 py-5 lg:px-6">
-      {/* Laptop/Tablet Segmented Switcher (<1280px) */}
+      {/* Laptop/Tablet/Mobile Segmented Switcher (<1280px) */}
       <div className="mb-4 flex xl:hidden">
-        <div className="inline-flex h-9 items-center rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-0.5 text-xs font-medium">
+        <div className="grid h-9 w-full grid-cols-2 items-center rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-0.5 text-xs font-medium sm:inline-flex sm:w-auto">
           <button
             type="button"
             onClick={() => setMobileView('inspector')}

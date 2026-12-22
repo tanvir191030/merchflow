@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Cpu, Loader2, ScanLine, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -69,7 +68,6 @@ export function PipelineStepper({
   isPreview?: boolean;
   onStopPreview?: () => void;
 }) {
-  const prefersReduced = useReducedMotion();
   const subIdx = Math.floor(elapsedSec / 3) % EXTRACTION_SUBCAPTIONS.length;
   const telemetryIdx = Math.floor(elapsedSec / 2) % SCAN_TELEMETRY.length;
   const progressPct =
@@ -227,11 +225,9 @@ export function PipelineStepper({
               </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-              <motion.div
-                initial={false}
-                animate={{ width: `${progressPct}%` }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#22D3EE] to-[#10B981]"
+              <div
+                style={{ width: `${progressPct}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#22D3EE] to-[#10B981] transition-[width] duration-500 ease-out"
               />
             </div>
           </div>
@@ -263,16 +259,10 @@ export function PipelineStepper({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="relative flex size-6 items-center justify-center">
-                      {isActive && !prefersReduced && (
-                        <motion.span
+                      {isActive && (
+                        <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-2 border-[#6366F1]"
-                          animate={{ scale: [1, 1.45], opacity: [0.65, 0] }}
-                          transition={{
-                            duration: 1.4,
-                            repeat: Infinity,
-                            ease: 'easeOut',
-                          }}
+                          className="absolute inset-0 animate-ping rounded-full border-2 border-[#6366F1] opacity-65"
                         />
                       )}
                       {isCompleted ? (

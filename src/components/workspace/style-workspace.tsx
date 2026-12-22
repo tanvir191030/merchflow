@@ -1,21 +1,54 @@
 'use client';
 
 import * as React from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   useStyleWorkspace,
   type StyleWorkspaceInit,
 } from '@/hooks/use-style-workspace';
-import { AuditTimeline } from './audit/audit-timeline';
-import { CostingTab } from './costing/costing-tab';
-import { DispatchTab } from './dispatch/dispatch-tab';
 import { InspectorTab } from './inspector/inspector-tab';
 import { StyleHeader } from './style-header';
 import { WorkspaceTabs, type WorkspaceTabKey } from './workspace-tabs';
 
+function TabLoadingSkeleton() {
+  return (
+    <div className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 lg:px-6 lg:py-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="h-24 animate-pulse rounded-xl border border-border bg-card" />
+        <div className="h-24 animate-pulse rounded-xl border border-border bg-card" />
+        <div className="h-24 animate-pulse rounded-xl border border-border bg-card" />
+        <div className="h-24 animate-pulse rounded-xl border border-border bg-card" />
+      </div>
+      <div className="h-64 animate-pulse rounded-xl border border-border bg-card" />
+    </div>
+  );
+}
+
+const CostingTab = dynamic(
+  () => import('./costing/costing-tab').then((m) => m.CostingTab),
+  { loading: () => <TabLoadingSkeleton /> },
+);
+
+const TnaTab = dynamic(
+  () => import('./tna/tna-tab').then((m) => m.TnaTab),
+  { loading: () => <TabLoadingSkeleton /> },
+);
+
+const DispatchTab = dynamic(
+  () => import('./dispatch/dispatch-tab').then((m) => m.DispatchTab),
+  { loading: () => <TabLoadingSkeleton /> },
+);
+
+const AuditTimeline = dynamic(
+  () => import('./audit/audit-timeline').then((m) => m.AuditTimeline),
+  { loading: () => <TabLoadingSkeleton /> },
+);
+
 const VALID_TABS: WorkspaceTabKey[] = [
   'inspector',
   'costing',
+  'tna',
   'dispatch',
   'audit',
 ];
@@ -73,8 +106,8 @@ export function StyleWorkspace({ init }: { init: StyleWorkspaceInit }) {
 
   return (
     <div className="flex min-h-[calc(100vh-56px)] flex-col bg-[#F8FAFC]">
-      {/* Sticky Workspace Summary Header + 4-Tab Bar */}
-      <div className="sticky top-14 z-20 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+      {/* Style Summary Header: scrolls naturally on mobile phones, sticky on md+ */}
+      <div className="md:sticky md:top-14 md:z-20 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
         <StyleHeader
           style={ws.style}
           saveState={ws.saveState}
@@ -85,6 +118,20 @@ export function StyleWorkspace({ init }: { init: StyleWorkspaceInit }) {
           onJumpToGaps={handleJumpToGaps}
           onPrimaryAction={handlePrimaryAction}
         />
+        <div className="hidden md:block">
+          <WorkspaceTabs
+            activeTab={activeTab}
+            onChange={switchTab}
+            openGapCount={openGapCount}
+            hasCriticalGaps={ws.style.criticalGapCount > 0}
+            approvedDeptCount={approvedDeptCount}
+            logCount={ws.logs.length}
+          />
+        </div>
+      </div>
+
+      {/* Compact Sticky Tab Bar on Mobile Only (<768px) for Maximum Vertical Reading Space */}
+      <div className="sticky top-14 z-20 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md md:hidden">
         <WorkspaceTabs
           activeTab={activeTab}
           onChange={switchTab}
@@ -120,6 +167,13 @@ export function StyleWorkspace({ init }: { init: StyleWorkspaceInit }) {
             onUpdateParams={ws.updateParams}
             onRefreshRates={() => void ws.refreshRates()}
             onExported={() => void ws.syncAfterExternalWrite()}
+          />
+        )}
+
+        {activeTab === 'tna' && (
+          <TnaTab
+            style={ws.style}
+            effectiveTechPack={ws.effectiveTechPack}
           />
         )}
 

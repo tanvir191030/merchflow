@@ -58,9 +58,13 @@ export function Topbar() {
       </div>
 
       {/* Right Cluster */}
-      <div className="flex items-center gap-2 shrink-0">
-        <DemoModePill />
-        <ModeIndicator />
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="hidden sm:flex">
+          <DemoModePill />
+        </div>
+        <div className="hidden md:flex">
+          <ModeIndicator />
+        </div>
 
         <Tooltip>
           <TooltipTrigger asChild>
@@ -68,7 +72,7 @@ export function Topbar() {
               type="button"
               onClick={replayIntro}
               aria-label="Replay textile entrance animation"
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-2xs transition-all hover:border-[#4F46E5]/40 hover:text-[#4F46E5] dark:hover:border-[#6366F1]/50 dark:hover:text-[#A5B4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 cursor-pointer"
+              className="hidden sm:flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-2xs transition-all hover:border-[#4F46E5]/40 hover:text-[#4F46E5] dark:hover:border-[#6366F1]/50 dark:hover:text-[#A5B4FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 cursor-pointer"
             >
               <Play className="size-3.5 fill-current" />
             </button>
@@ -83,9 +87,9 @@ export function Topbar() {
         <Button
           type="button"
           onClick={handleNewTechPack}
-          className="h-9 rounded-lg bg-[#4F46E5] px-3 sm:px-3.5 text-[13px] font-medium text-white shadow-2xs hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5]"
+          className="h-8 sm:h-9 rounded-lg bg-[#4F46E5] px-2.5 sm:px-3.5 text-xs sm:text-[13px] font-medium text-white shadow-2xs hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5]"
         >
-          <Plus className="size-4 stroke-[2]" />
+          <Plus className="size-3.5 sm:size-4 stroke-[2]" />
           <span className="hidden sm:inline">New Tech Pack</span>
           <span className="sm:hidden">New</span>
         </Button>

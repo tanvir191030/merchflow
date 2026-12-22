@@ -1,7 +1,4 @@
-'use client';
-
 import * as React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 export interface KpiCardProps {
@@ -23,18 +20,10 @@ export function KpiCard({
   badge,
   index = 0,
 }: KpiCardProps) {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.32,
-        delay: index * 0.055,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="mf-card-interactive flex min-h-[108px] flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-white/[0.08] dark:bg-[#0C101A]/95 dark:backdrop-blur-md"
+    <div
+      style={{ animationDelay: `${index * 45}ms` }}
+      className="mf-fade-up mf-card-interactive flex min-h-[108px] flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-white/[0.08] dark:bg-[#0C101A]/95 dark:backdrop-blur-md"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
@@ -58,6 +47,6 @@ export function KpiCard({
       </div>
 
       <p className="mt-1.5 text-xs text-[#64748B] truncate">{caption}</p>
-    </motion.div>
+    </div>
   );
 }

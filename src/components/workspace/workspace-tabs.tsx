@@ -1,16 +1,21 @@
 'use client';
 
 import * as React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
   Calculator,
+  CalendarClock,
   FileSearch,
   History,
   Send,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type WorkspaceTabKey = 'inspector' | 'costing' | 'dispatch' | 'audit';
+export type WorkspaceTabKey =
+  | 'inspector'
+  | 'costing'
+  | 'tna'
+  | 'dispatch'
+  | 'audit';
 
 interface TabItem {
   key: WorkspaceTabKey;
@@ -36,12 +41,10 @@ export function WorkspaceTabs({
   approvedDeptCount: number;
   logCount: number;
 }) {
-  const prefersReduced = useReducedMotion();
-
   const tabs: TabItem[] = [
     {
       key: 'inspector',
-      label: 'Tech Pack & Gap Inspector',
+      label: 'Tech Pack & Gaps',
       shortLabel: 'Inspector',
       icon: FileSearch,
       badge: openGapCount,
@@ -54,13 +57,19 @@ export function WorkspaceTabs({
     },
     {
       key: 'costing',
-      label: 'Merchandising Math & FOB Costing',
-      shortLabel: 'FOB Costing',
+      label: 'FOB Costing & IE',
+      shortLabel: 'Costing',
       icon: Calculator,
     },
     {
+      key: 'tna',
+      label: 'T&A Critical Path',
+      shortLabel: 'T&A',
+      icon: CalendarClock,
+    },
+    {
       key: 'dispatch',
-      label: '1-Click Dispatch Center',
+      label: '1-Click Dispatch',
       shortLabel: 'Dispatch',
       icon: Send,
       badge: approvedDeptCount,
@@ -69,7 +78,7 @@ export function WorkspaceTabs({
     {
       key: 'audit',
       label: 'Audit Timeline',
-      shortLabel: 'Timeline',
+      shortLabel: 'Audit',
       icon: History,
       badge: logCount > 0 ? logCount : undefined,
     },
@@ -86,11 +95,11 @@ export function WorkspaceTabs({
   };
 
   return (
-    <div className="border-t border-[#F1F5F9] bg-white px-4 lg:px-6">
+    <div className="border-t border-[#F1F5F9] bg-white px-2.5 sm:px-4 lg:px-6">
       <div
         role="tablist"
         aria-label="Style workspace views"
-        className="mx-auto flex max-w-[1440px] items-center gap-1 overflow-x-auto"
+        className="mf-no-scrollbar mx-auto flex max-w-[1440px] items-center gap-0.5 sm:gap-1 overflow-x-auto pr-4"
       >
         {tabs.map((tab, idx) => {
           const isActive = activeTab === tab.key;
@@ -106,7 +115,7 @@ export function WorkspaceTabs({
               onClick={() => onChange(tab.key)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
               className={cn(
-                'relative flex h-11 shrink-0 items-center gap-2 px-3 text-[13px] font-medium transition-colors outline-none focus-visible:text-[#4F46E5] cursor-pointer whitespace-nowrap',
+                'relative flex h-11 shrink-0 items-center gap-1.5 px-2.5 text-[12.5px] sm:text-[13px] font-medium transition-colors outline-none focus-visible:text-[#4F46E5] cursor-pointer whitespace-nowrap xl:px-3',
                 isActive
                   ? 'font-semibold text-[#4F46E5]'
                   : 'text-[#64748B] hover:text-[#0F172A]',
@@ -114,17 +123,17 @@ export function WorkspaceTabs({
             >
               <Icon
                 className={cn(
-                  'size-4 stroke-[1.75]',
+                  'size-3.5 sm:size-4 stroke-[1.75]',
                   isActive ? 'text-[#4F46E5]' : 'text-[#94A3B8]',
                 )}
               />
-              <span className="hidden md:inline">{tab.label}</span>
-              <span className="md:hidden">{tab.shortLabel}</span>
+              <span className="hidden xl:inline">{tab.label}</span>
+              <span className="xl:hidden">{tab.shortLabel}</span>
 
               {tab.badge !== undefined && (
                 <span
                   className={cn(
-                    'rounded-full px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums',
+                    'rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums',
                     tab.badgeTone === 'rose' &&
                       'bg-[#FFF1F2] text-[#9F1239] border border-[#FECDD3]',
                     tab.badgeTone === 'amber' &&
@@ -141,19 +150,12 @@ export function WorkspaceTabs({
                 </span>
               )}
 
-              {isActive &&
-                (prefersReduced ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#4F46E5]"
-                  />
-                ) : (
-                  <motion.div
-                    layoutId="workspace-tab-underline"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#4F46E5]"
-                  />
-                ))}
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#4F46E5] dark:bg-[#6366F1]"
+                />
+              )}
             </button>
           );
         })}

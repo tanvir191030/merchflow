@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronsRight, FileUp, ShieldCheck } from 'lucide-react';
 import { DemoCtaButton } from './demo-cta-button';
 
@@ -21,8 +20,6 @@ const MARQUEE_ITEMS = [
 ];
 
 export function LoomHero() {
-  const prefersReduced = useReducedMotion();
-
   return (
     <section className="relative overflow-hidden bg-background">
       {/* Lightweight 3D Textile Warp-Weft Hyperbolic Loom Vortex (Zero WebGL, Instant FCP) */}
@@ -110,15 +107,10 @@ export function LoomHero() {
       </div>
 
       {/* Hero Inner Content inside 1280px Swiss Rails */}
-      <div className="relative z-10 mx-auto max-w-[1280px] border-x border-border px-4 pt-16 pb-14 sm:px-6 sm:pt-22 sm:pb-18 lg:px-10 lg:pt-28 lg:pb-20">
+      <div className="relative z-10 mx-auto max-w-[1280px] border-x border-border px-4 pt-12 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-10 lg:pt-26 lg:pb-20">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           {/* Eyebrow Status Pill */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3.5 py-1.5 text-[11px] font-medium text-muted-foreground shadow-2xs backdrop-blur-md"
-          >
+          <div className="mf-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3.5 py-1.5 text-[11px] font-medium text-muted-foreground shadow-2xs backdrop-blur-md">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-[#10B981]" />
@@ -130,41 +122,35 @@ export function LoomHero() {
             <span className="hidden font-mono text-[10.5px] text-[#4F46E5] dark:text-[#A5B4FC] sm:inline">
               ZERO AI ARITHMETIC
             </span>
-          </motion.div>
+          </div>
 
           {/* Qronos-Style Two-Tone Display Headline */}
-          <motion.h1
-            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 text-[38px] font-semibold leading-[1.03] tracking-[-0.038em] text-foreground sm:text-[56px] lg:text-[72px]"
+          <h1
+            style={{ animationDelay: '40ms' }}
+            className="mf-fade-up mt-6 text-[32px] font-semibold leading-[1.05] tracking-[-0.036em] text-foreground sm:mt-7 sm:text-[54px] lg:text-[72px]"
           >
             <span className="block">The merchandising engine</span>
             <span className="block bg-gradient-to-b from-foreground/75 via-muted-foreground to-muted-foreground/75 bg-clip-text text-transparent dark:from-white/85 dark:via-[#94A3B8] dark:to-[#64748B]">
               for autonomous RMG factories
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Crisp Subcopy */}
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-[17px]"
+          <p
+            style={{ animationDelay: '90ms' }}
+            className="mf-fade-up mt-6 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-[17px]"
           >
             Drop a 30-page buyer tech pack PDF. MerchFlow extracts every garment spec with{' '}
             <span className="font-medium text-foreground">MerchFlow Vision AI</span>, catches missing
             mill inputs before costing, computes{' '}
             <span className="font-medium text-foreground">100% deterministic FOB Chattogram</span>,
             and dispatches confidential packs to 6 departments in one click.
-          </motion.p>
+          </p>
 
           {/* Dual Pill CTAs */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+          <div
+            style={{ animationDelay: '140ms' }}
+            className="mf-fade-up mt-8 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
           >
             <Link
               href="/dashboard"
@@ -174,7 +160,7 @@ export function LoomHero() {
               <ChevronsRight className="size-4" />
             </Link>
 
-            <DemoCtaButton variant="solid" label="TRY DEMO TECH PACK" />
+            <DemoCtaButton variant="solid" label="TRY DEMO TECH PACK" className="w-full sm:w-auto" />
 
             <Link
               href="/dashboard?upload=1"
@@ -183,14 +169,12 @@ export function LoomHero() {
               <FileUp className="size-3.5" />
               <span>UPLOAD PDF</span>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Compact Textile Telemetry Micro-Strip */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.28 }}
-            className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11.5px] text-muted-foreground"
+          <div
+            style={{ animationDelay: '200ms' }}
+            className="mf-fade-up mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11.5px] text-muted-foreground"
           >
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="size-3.5 text-[#10B981]" />
@@ -202,7 +186,7 @@ export function LoomHero() {
             <span>6 Formatted Excel (.xlsx) Tabs</span>
             <span className="hidden text-border sm:inline">·</span>
             <span>4.5 hrs → 45 sec Turnaround</span>
-          </motion.div>
+          </div>
         </div>
       </div>
 

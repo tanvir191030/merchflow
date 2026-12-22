@@ -8,7 +8,9 @@ import { BomCostTable } from './bom-cost-table';
 import { BulkBookingTable } from './bulk-booking-table';
 import { ConsumptionSummary } from './consumption-summary';
 import { FobDonut } from './fob-donut';
+import { FobNegotiatorCard } from './fob-negotiator-card';
 import { FormulaCardGrid } from './formula-card';
+import { IeSamCalculatorCard } from './ie-sam-calculator-card';
 import { ParameterPanel } from './parameter-panel';
 
 export function CostingTab({
@@ -92,6 +94,23 @@ export function CostingTab({
 
       {/* Horizontal Consumption Pipeline Strip */}
       <ConsumptionSummary costing={costing} params={style.costingParams} />
+
+      {/* Buyer Target-FOB Negotiator (Reverse Costing Simulator) */}
+      <FobNegotiatorCard
+        techPack={style.extractedData}
+        missingFields={style.missingFields}
+        params={style.costingParams}
+        costing={costing}
+        onUpdateParams={onUpdateParams}
+      />
+
+      {/* Industrial Engineering SAM -> Auto CM/dz & Line Balancing */}
+      <IeSamCalculatorCard
+        productCategory={style.productCategory}
+        orderQty={style.orderQty ?? effectiveTechPack.orderQuantities.totalQty ?? 3000}
+        currentCmPerDz={costing.cost.cmPerDz}
+        onApplyCmPerDz={onUpdateParams}
+      />
 
       {/* Deterministic Formula Trace Cards */}
       <FormulaCardGrid trace={costing.trace} />

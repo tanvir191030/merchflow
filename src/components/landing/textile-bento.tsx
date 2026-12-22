@@ -87,7 +87,7 @@ export function TextileBento() {
   const [gateMode, setGateMode] = React.useState<GateMode>('simulation');
 
   return (
-    <section id="architecture" className="mx-auto max-w-[1280px] border-x border-border">
+    <section id="architecture" className="mf-cv-auto mx-auto max-w-[1280px] border-x border-border">
       {/* Two-Tone Split Headline */}
       <div className="px-4 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-20">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4F46E5] dark:text-[#818CF8]">

@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { createClient } from '@supabase/supabase-js';
 import { FileUp, ScanLine, ShieldCheck } from 'lucide-react';
 import { useDropzone, type FileRejection } from 'react-dropzone';
 import { toast } from 'sonner';
@@ -122,6 +121,7 @@ export function UploadDropzone() {
               'Missing public Supabase configuration for direct upload',
             );
           }
+          const { createClient } = await import('@supabase/supabase-js');
           const browserClient = createClient(url, anon, {
             auth: { persistSession: false, autoRefreshToken: false },
           });

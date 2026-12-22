@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import {
@@ -12,7 +11,6 @@ import {
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const prefersReduced = useReducedMotion();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -32,52 +30,14 @@ export function ThemeToggle() {
           type="button"
           onClick={handleToggle}
           aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card text-muted-foreground shadow-2xs transition-all hover:border-[#4F46E5]/40 hover:text-foreground dark:hover:border-[#6366F1]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 cursor-pointer"
+          className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card text-muted-foreground shadow-2xs transition-colors hover:border-[#4F46E5]/40 hover:text-foreground dark:hover:border-[#6366F1]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 cursor-pointer"
         >
           {!mounted ? (
             <span className="size-4" aria-hidden="true" />
+          ) : isDark ? (
+            <Sun className="size-4 stroke-[1.9] text-[#F59E0B] transition-transform duration-200 rotate-0" />
           ) : (
-            <AnimatePresence mode="wait" initial={false}>
-              {isDark ? (
-                <motion.span
-                  key="sun"
-                  initial={
-                    prefersReduced
-                      ? false
-                      : { rotate: -90, scale: 0.5, opacity: 0 }
-                  }
-                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                  exit={
-                    prefersReduced
-                      ? { opacity: 0 }
-                      : { rotate: 90, scale: 0.5, opacity: 0 }
-                  }
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="flex items-center justify-center text-[#F59E0B]"
-                >
-                  <Sun className="size-4 stroke-[1.9]" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="moon"
-                  initial={
-                    prefersReduced
-                      ? false
-                      : { rotate: 90, scale: 0.5, opacity: 0 }
-                  }
-                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                  exit={
-                    prefersReduced
-                      ? { opacity: 0 }
-                      : { rotate: -90, scale: 0.5, opacity: 0 }
-                  }
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="flex items-center justify-center text-[#4F46E5]"
-                >
-                  <Moon className="size-4 stroke-[1.9]" />
-                </motion.span>
-              )}
-            </AnimatePresence>
+            <Moon className="size-4 stroke-[1.9] text-[#4F46E5] transition-transform duration-200 rotate-0" />
           )}
         </button>
       </TooltipTrigger>

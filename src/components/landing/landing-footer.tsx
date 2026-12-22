@@ -90,15 +90,15 @@ export function LandingFooter() {
               click.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-8 flex w-full max-w-sm mx-auto flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 href="/dashboard"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#4F46E5]/45 bg-[#4F46E5] px-6 font-mono text-[12px] font-semibold tracking-[0.06em] text-white shadow-[0_12px_28px_-10px_rgba(79,70,229,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#4F46E5]/45 bg-[#4F46E5] px-6 font-mono text-[12px] font-semibold tracking-[0.06em] text-white shadow-[0_12px_28px_-10px_rgba(79,70,229,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#4F46E5]"
               >
                 <span>OPEN COCKPIT</span>
                 <ChevronsRight className="size-4" />
               </Link>
-              <DemoCtaButton variant="solid" label="TRY DEMO TECH PACK" />
+              <DemoCtaButton variant="solid" label="TRY DEMO TECH PACK" className="w-full sm:w-auto" />
             </div>
           </div>
         </div>

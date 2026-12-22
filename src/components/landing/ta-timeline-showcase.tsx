@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -103,7 +102,6 @@ const PILLARS = [
 ];
 
 export function TaTimelineShowcase() {
-  const prefersReduced = useReducedMotion();
   const [filter, setFilter] = React.useState<'all' | 'knit' | 'woven'>('all');
 
   const visibleRows = React.useMemo(
@@ -112,7 +110,7 @@ export function TaTimelineShowcase() {
   );
 
   return (
-    <section id="pipeline" className="mx-auto max-w-[1280px] border-x border-border">
+    <section id="pipeline" className="mf-cv-auto mx-auto max-w-[1280px] border-x border-border">
       {/* Two-Tone Qronos Headline */}
       <div className="px-4 pt-16 pb-10 sm:px-8 lg:px-12 lg:pt-20">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -150,13 +148,7 @@ export function TaTimelineShowcase() {
 
       {/* Embedded Edge-Faded MerchFlow T&A Cockpit Mockup */}
       <div className="px-4 pb-12 sm:px-8 lg:px-12">
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-24px_rgba(15,23,42,0.22)] dark:shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]"
-        >
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_-24px_rgba(15,23,42,0.22)] dark:shadow-[0_24px_70px_-24px_rgba(0,0,0,0.85)]">
           {/* Window Chrome Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/40 px-4 py-3">
             <div className="flex items-center gap-2">
@@ -316,7 +308,7 @@ export function TaTimelineShowcase() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-card via-card/65 to-transparent"
           />
-        </motion.div>
+        </div>
       </div>
 
       {/* 3-Column Textile Pillar Strip */}

@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Cpu, Layers, ShieldCheck, Sparkles } from 'lucide-react';
 import { useCapabilities } from '@/components/providers/capabilities-provider';
 
@@ -29,16 +28,12 @@ const SPEC_PILLS = [
 ];
 
 export function TextileHero() {
-  const prefersReduced = useReducedMotion();
   const capabilities = useCapabilities();
 
   return (
-    <motion.section
+    <section
       aria-label="MerchFlow AI Overview Banner"
-      initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-white/[0.08] dark:bg-[#0C101A]/95 dark:shadow-[0_14px_38px_-18px_rgba(0,0,0,0.85)]"
+      className="mf-fade-up relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:border-white/[0.08] dark:bg-[#0C101A]/95 dark:shadow-[0_14px_38px_-18px_rgba(0,0,0,0.85)]"
     >
       {/* Swiss Architectural Hatched Header Strip */}
       <div className="mf-hatch-divider flex items-center justify-between border-b border-border px-5 py-2 sm:px-6">
@@ -106,6 +101,6 @@ export function TextileHero() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -89,9 +89,9 @@ export function StyleHeader({
         </div>
 
         {/* Bottom Metric & Action Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F1F5F9] pt-3">
+        <div className="flex flex-col items-stretch justify-between gap-3 border-t border-[#F1F5F9] pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           {/* Live FOB Readout */}
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 sm:justify-start sm:gap-6">
             <div>
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
                 FOB Costing
@@ -110,7 +110,7 @@ export function StyleHeader({
                     suffix=" / pc"
                     showDelta
                     deltaUnit="/pc"
-                    className="text-[24px] font-semibold leading-7 tracking-[-0.02em] text-[#0F172A]"
+                    className="text-xl font-semibold leading-7 tracking-[-0.02em] text-[#0F172A] sm:text-[24px]"
                   />
                 )}
 
@@ -199,7 +199,7 @@ export function StyleHeader({
           <Button
             type="button"
             onClick={onPrimaryAction}
-            className="h-9 rounded-lg bg-[#4F46E5] px-4 text-[13px] font-medium text-white shadow-2xs hover:bg-[#4338CA]"
+            className="h-9 w-full rounded-lg bg-[#4F46E5] px-4 text-[13px] font-medium text-white shadow-2xs hover:bg-[#4338CA] sm:w-auto"
           >
             {activeTab === 'dispatch' ? (
               <>
